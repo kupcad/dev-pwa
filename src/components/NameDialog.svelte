@@ -91,8 +91,9 @@
     <p id="{id}-problem" class="problem" aria-live="polite">{typed ? (error ?? '') : ''}</p>
     <div class="buttons">
       <button type="button" class="kc-control" onclick={() => close(oncancel)}>Cancel</button>
-      <button type="submit" class="kc-control kc-primary" disabled={error !== null}>{action}</button
-      >
+      <button type="submit" class="kc-control kc-primary" disabled={error !== null}>
+        {action}
+      </button>
     </div>
   </form>
 </dialog>

@@ -108,9 +108,9 @@
     <div class="buttons">
       <button type="button" class="kc-control" onclick={() => close(oncancel)}>Cancel</button>
       {#if others.length > 0}
-        <button type="submit" class="kc-control kc-primary" disabled={target === null}
-          >{action}</button
-        >
+        <button type="submit" class="kc-control kc-primary" disabled={target === null}>
+          {action}
+        </button>
       {/if}
     </div>
   </form>

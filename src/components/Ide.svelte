@@ -957,9 +957,9 @@
       </p>
     {:else if storage}
       <p class="storage">
-        {storage.used}{#if storage.mayClear}<br /><span title={MAY_CLEAR}
-            >May be cleared if space runs low</span
-          >{/if}
+        {storage.used}{#if storage.mayClear}<br /><span title={MAY_CLEAR}>
+            May be cleared if space runs low
+          </span>{/if}
       </p>
     {/if}
   </nav>
@@ -994,14 +994,16 @@
               <button
                 type="button"
                 class="kc-control kc-primary"
-                onclick={() => project.startNew('script', ROOT)}>New script</button
+                onclick={() => project.startNew('script', ROOT)}
               >
-              <button type="button" class="kc-control" onclick={() => upload(ROOT)}
-                >Upload files…</button
-              >
-              <button type="button" class="kc-control" onclick={() => void addExample()}
-                >Add the example</button
-              >
+                New script
+              </button>
+              <button type="button" class="kc-control" onclick={() => upload(ROOT)}>
+                Upload files…
+              </button>
+              <button type="button" class="kc-control" onclick={() => void addExample()}>
+                Add the example
+              </button>
             </div>
           </div>
         </div>

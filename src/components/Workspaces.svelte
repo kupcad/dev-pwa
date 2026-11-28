@@ -155,8 +155,9 @@
     disabled={busy}
     onclick={() =>
       (naming = { title: 'New workspace', action: 'Create', value: '', done: oncreate })}
-    >New workspace…</button
   >
+    New workspace…
+  </button>
   <div class="open">
     <select
       class="kc-control"
@@ -181,8 +182,10 @@
       aria-haspopup="menu"
       title="Workspace actions"
       disabled={busy}
-      onclick={openMenu}>⋯</button
+      onclick={openMenu}
     >
+      ⋯
+    </button>
   </div>
 </div>
 <input
