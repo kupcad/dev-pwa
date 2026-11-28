@@ -225,8 +225,8 @@ describe("the zip's files a workspace keeps", () => {
   it('are scripts and the data they read, out of the folders the tree hides', () => {
     const { kept, skipped } = usableEntries([
       file('main.kup'),
-      file('kupcad.json'),
-      file('kupcad.lock'),
+      file('kupcad.pkg.json'),
+      file('kupcad.pkg.lock'),
       file('parts/lid.stl'),
       file('notes.txt'),
       file('parts/photo.png'),
@@ -236,8 +236,8 @@ describe("the zip's files a workspace keeps", () => {
     ]);
     expect(kept.map(({ path }) => path)).toEqual([
       'main.kup',
-      'kupcad.json',
-      'kupcad.lock',
+      'kupcad.pkg.json',
+      'kupcad.pkg.lock',
       'parts/lid.stl',
     ]);
     expect(skipped).toBe(5);

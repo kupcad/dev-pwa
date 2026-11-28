@@ -17,8 +17,8 @@
   system's file manager, or uploaded from a row's menu: a name the folder has asked about,
   Replace, Rename or Cancel) and downloads one (a row's menu, a popover). A script clicked opens
   in the playground as a document of its own, its undo history kept while another is shown, with
-  the files of its folder for what it imports; a JSON file (a package's kupcad.json and
-  kupcad.lock, data a script imports) opens there too, edited with nothing run. A file is saved a
+  the files of its folder for what it imports; a JSON file (a package's kupcad.pkg.json and
+  kupcad.pkg.lock, data a script imports) opens there too, edited with nothing run. A file is saved a
   moment after each change (the tree marks it until then), and at once with ⌘S (Ctrl+S); the page
   asks before it closes on one not saved yet. Back in front, the page reads the project again:
   another tab's change to a file is taken where this one has none unsaved, and said above the

@@ -63,7 +63,7 @@ app works offline, and a browser can install it (a PWA). An Astro site of one pa
   own, its undo history kept while another is shown, with the files of its folder and the folders in
   it for what it imports, by their paths from the script's folder (as `kupcad` run in that folder
   reads them: `../` reaches nothing). It runs again when those files change, each read again only
-  once its size or time written changed. A JSON file (a package's `kupcad.json` and `kupcad.lock`,
+  once its size or time written changed. A JSON file (a package's `kupcad.pkg.json` and `kupcad.pkg.lock`,
   data a script imports) opens there too, highlighted and its syntax errors marked, with nothing
   run. A file is saved half a second after each change, and at once with ⌘S (Ctrl+S); the page asks
   before it closes on one not saved yet. The page coming back to the front reads the project again:

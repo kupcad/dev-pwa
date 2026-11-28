@@ -240,18 +240,18 @@ test('refuses files dropped where nothing takes them, not to open them in place 
   expect(refused).toEqual([true, 'none']);
 });
 
-test("opens a package's kupcad.json and kupcad.lock as JSON, edited and saved, nothing run", async ({
+test("opens a package's kupcad.pkg.json and kupcad.pkg.lock as JSON, edited and saved, nothing run", async ({
   page,
 }) => {
   await opened(page);
   await drop(page, '/main.kup', [
-    { name: 'kupcad.json', text: '{\n  "name": "trays",\n  "version": "1.0.0"\n}\n' },
-    { name: 'kupcad.lock', text: '{\n  "version": "1.0.0",\n  "packages": {}\n}\n' },
+    { name: 'kupcad.pkg.json', text: '{\n  "name": "trays",\n  "version": "1.0.0"\n}\n' },
+    { name: 'kupcad.pkg.lock', text: '{\n  "version": "1.0.0",\n  "packages": {}\n}\n' },
   ]);
-  await row(page, 'kupcad.lock').click();
+  await row(page, 'kupcad.pkg.lock').click();
   await expect(page.locator('.cm-content')).toContainText('"packages": {}');
-  await row(page, 'kupcad.json').click();
-  await expect(row(page, 'kupcad.json')).toHaveAttribute('aria-current', 'true');
+  await row(page, 'kupcad.pkg.json').click();
+  await expect(row(page, 'kupcad.pkg.json')).toHaveAttribute('aria-current', 'true');
   await expect(page.locator('.cm-content')).toContainText('"name": "trays"');
   // Nothing run: no status, no model's parts
   await expect(status(page)).toHaveCount(0);
@@ -267,9 +267,9 @@ test("opens a package's kupcad.json and kupcad.lock as JSON, edited and saved, n
   // Edited, saved a moment after, and there after a reload
   await page.locator('.cm-content').getByText('trays').dblclick();
   await page.keyboard.type('bins');
-  await expect(row(page, 'kupcad.json')).toBeVisible();
+  await expect(row(page, 'kupcad.pkg.json')).toBeVisible();
   await page.reload();
-  await expect(row(page, 'kupcad.json')).toHaveAttribute('aria-current', 'true', {
+  await expect(row(page, 'kupcad.pkg.json')).toHaveAttribute('aria-current', 'true', {
     timeout: RUN_MS,
   });
   await expect(page.locator('.cm-content')).toContainText('"name": "bins"');
@@ -279,15 +279,15 @@ test("takes another tab's change to the JSON file open as JSON still, nothing ru
   page,
 }) => {
   await opened(page);
-  await drop(page, '/main.kup', [{ name: 'kupcad.json', text: '{ "name": "trays" }\n' }]);
-  await row(page, 'kupcad.json').click();
+  await drop(page, '/main.kup', [{ name: 'kupcad.pkg.json', text: '{ "name": "trays" }\n' }]);
+  await row(page, 'kupcad.pkg.json').click();
   await expect(page.locator('.cm-content')).toContainText('"name": "trays"');
   // Another tab writes it, and this one comes back to the front
   await page.evaluate(async () => {
     const root = await navigator.storage.getDirectory();
     const spaces = await root.getDirectoryHandle('workspaces');
     const project = await spaces.getDirectoryHandle('Default');
-    const file = await project.getFileHandle('kupcad.json');
+    const file = await project.getFileHandle('kupcad.pkg.json');
     const writable = await file.createWritable();
     await writable.write('{ "name": "bins" }\n');
     await writable.close();
